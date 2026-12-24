@@ -10,5 +10,9 @@
  {
   "name": "teste: número dobrado",
   "file": "tests/v_big.json"
+ },
+ {
+  "name": "teste: plano de 8 beats",
+  "file": "tests/v_beats.json"
  }
 ]
