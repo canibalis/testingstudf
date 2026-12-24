@@ -6,5 +6,9 @@
  {
   "name": "teste: parágrafos longos",
   "file": "tests/v_para.json"
+ },
+ {
+  "name": "teste: número dobrado",
+  "file": "tests/v_big.json"
  }
 ]
