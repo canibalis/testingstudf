@@ -26,5 +26,9 @@
  {
   "name": "teste: neutro",
   "file": "tests/v_neutro.json"
+ },
+ {
+  "name": "teste: 666 (sem limite)",
+  "file": "tests/v_666.json"
  }
 ]
