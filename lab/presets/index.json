@@ -22,5 +22,9 @@
  {
   "name": "teste: reasoning high",
   "file": "tests/v_high.json"
+ },
+ {
+  "name": "teste: neutro",
+  "file": "tests/v_neutro.json"
  }
 ]
