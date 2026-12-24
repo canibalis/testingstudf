@@ -30,5 +30,9 @@
  {
   "name": "teste: 666 (sem limite)",
   "file": "tests/v_666.json"
+ },
+ {
+  "name": "teste: trim puro",
+  "file": "tests/v_trim.json"
  }
 ]
