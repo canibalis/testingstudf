@@ -2,5 +2,9 @@
  {
   "name": "afterhours",
   "file": "../../preset/afterhours.json"
+ },
+ {
+  "name": "teste: parágrafos longos",
+  "file": "tests/v_para.json"
  }
 ]
