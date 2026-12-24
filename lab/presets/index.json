@@ -14,5 +14,13 @@
  {
   "name": "teste: plano de 8 beats",
   "file": "tests/v_beats.json"
+ },
+ {
+  "name": "teste: base (long ligado)",
+  "file": "tests/v_base.json"
+ },
+ {
+  "name": "teste: reasoning high",
+  "file": "tests/v_high.json"
  }
 ]
