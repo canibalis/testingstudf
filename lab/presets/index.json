@@ -28,16 +28,8 @@
   "file": "tests/v_neutro.json"
  },
  {
-  "name": "teste: 666 (sem limite)",
-  "file": "tests/v_666.json"
- },
- {
   "name": "teste: trim puro",
   "file": "tests/v_trim.json"
- },
- {
-  "name": "teste: Grey Honey",
-  "file": "tests/v_grey.json"
  },
  {
   "name": "teste: sem <think> (kimi)",
