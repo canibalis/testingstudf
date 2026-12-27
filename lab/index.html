@@ -301,7 +301,9 @@ async function one(messages) {
   const raw = await r.text(); let j; try { j = JSON.parse(raw); } catch { throw new Error(`HTTP ${r.status}: ${raw.slice(0, 300)}`); }
   if (!r.ok || j.error) throw new Error(`HTTP ${r.status}: ${JSON.stringify(j.error || j).slice(0, 300)}`);
   const msg = j.choices?.[0]?.message || {};
-  return split(msg.content, msg.reasoning_content || msg.reasoning);
+  const out = split(msg.content, msg.reasoning_content || msg.reasoning);
+  out.diag = `content: ${(msg.content || '').length} chars · reasoning field: ${(msg.reasoning_content || msg.reasoning || '').length} chars · finish: ${j.choices?.[0]?.finish_reason || '?'} · content starts: ${(msg.content || '').slice(0, 120)}`;
+  return out;
 }
 $('go').addEventListener('click', async () => {
   const res = $('results');
@@ -319,7 +321,7 @@ $('go').addEventListener('click', async () => {
     const box = $('r' + i);
     try {
       const o = await one(messages); lastRun.outs[i] = o;
-      box.innerHTML = `<small>resposta ${i + 1} · ${o.text.split(/\s+/).filter(Boolean).length} palavras</small>${o.think ? `<details><summary>thinking</summary><pre>${esc(o.think)}</pre></details>` : ''}<div class="out">${esc(o.text)}</div><div class="raw">${esc(JSON.stringify(o.text))}</div><button class="useit" data-r="${runs.length - 1}" data-i="${i}" style="width:100%;margin-top:8px">usar essa no chat</button>${o.block ? `<details><summary>bloco da lckyones</summary><pre>${esc(o.block)}</pre></details>` : ''}`;
+      box.innerHTML = `<small>resposta ${i + 1} · ${o.text.split(/\s+/).filter(Boolean).length} palavras</small>${o.diag ? `<small style="display:block;opacity:.7">${esc(o.diag)}</small>` : ''}${o.think ? `<details><summary>thinking</summary><pre>${esc(o.think)}</pre></details>` : ''}<div class="out">${esc(o.text)}</div><div class="raw">${esc(JSON.stringify(o.text))}</div><button class="useit" data-r="${runs.length - 1}" data-i="${i}" style="width:100%;margin-top:8px">usar essa no chat</button>${o.block ? `<details><summary>bloco da lckyones</summary><pre>${esc(o.block)}</pre></details>` : ''}`;
     } catch (e) {
       lastRun.outs[i] = { error: e.message };
       const cors = e instanceof TypeError ? '<br><small>Provavelmente a proxy não aceita chamada direto do navegador (CORS). Nesse caso esse teste não funciona com ela.</small>' : '';

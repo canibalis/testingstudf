@@ -34,5 +34,9 @@
  {
   "name": "teste: trim puro",
   "file": "tests/v_trim.json"
+ },
+ {
+  "name": "teste: Grey Honey",
+  "file": "tests/v_grey.json"
  }
 ]
