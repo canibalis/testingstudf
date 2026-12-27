@@ -142,8 +142,8 @@
             "marker": false,
             "role": "system",
             "content": "[Tense: past. Narrate in past tense (he said, he looked, she was), even when {{user}}'s message is written in present tense. Don't slip into present partway through.]",
-            "injection_position": 1,
-            "injection_depth": 1,
+            "injection_position": 0,
+            "injection_depth": 4,
             "injection_order": 100,
             "injection_trigger": [],
             "forbid_overrides": false
@@ -155,8 +155,8 @@
             "marker": false,
             "role": "system",
             "content": "[Tense: present. Narrate in present tense (he says, he looks, she is), even when {{user}}'s message is written in past tense. Don't slip into past partway through.]",
-            "injection_position": 1,
-            "injection_depth": 1,
+            "injection_position": 0,
+            "injection_depth": 4,
             "injection_order": 100,
             "injection_trigger": [],
             "forbid_overrides": false
