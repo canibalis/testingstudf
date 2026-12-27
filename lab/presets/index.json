@@ -38,5 +38,9 @@
  {
   "name": "teste: Grey Honey",
   "file": "tests/v_grey.json"
+ },
+ {
+  "name": "teste: sem <think> (kimi)",
+  "file": "tests/v_kimi.json"
  }
 ]
