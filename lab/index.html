@@ -40,6 +40,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#d9c4cd;bac
 <label>Modelo<input id="model" placeholder="log/glm-5.4"></label>
 <label class="tg" style="border:0;padding:10px 0 0"><input type="checkbox" id="remember"> lembrar URL, key e modelo neste aparelho</label>
 <label class="tg" style="border:0;padding:4px 0 0"><input type="checkbox" id="sendReasoning" checked> mandar reasoning_effort do preset <small style="display:inline">(desliga se a proxy reclamar)</small></label>
+<label>Extra no corpo (JSON, opcional)<input id="extraBody" placeholder='{"reasoning_effort":"none"}'></label>
 </div>
 
 <h2>arquivos</h2>
@@ -297,6 +298,7 @@ async function one(messages) {
   if (preset.top_p != null) body.top_p = preset.top_p;
   const fp = Number($('fpen').value) || 0, pp = Number($('ppen').value) || 0; if (fp) body.frequency_penalty = fp; if (pp) body.presence_penalty = pp;
   if ($('sendReasoning').checked && preset.reasoning_effort) body.reasoning_effort = preset.reasoning_effort;
+  const ex = $('extraBody').value.trim(); if (ex) Object.assign(body, JSON.parse(ex));
   const r = await fetch(base + '/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + $('key').value.trim() }, body: JSON.stringify(body) });
   if (!r.ok) { const raw = await r.text(); throw new Error(`HTTP ${r.status}: ${raw.slice(0, 300)}`); }
   let content = '', reasoning = '', finish = '?', buf = '';
