@@ -38,5 +38,9 @@
  {
   "name": "teste: long sem número",
   "file": "tests/v_kimi2.json"
+ },
+ {
+  "name": "teste: com toggles kimi",
+  "file": "tests/v_kimi3.json"
  }
 ]
