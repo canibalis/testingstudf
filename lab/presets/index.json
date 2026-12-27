@@ -42,5 +42,9 @@
  {
   "name": "teste: sem <think> (kimi)",
   "file": "tests/v_kimi.json"
+ },
+ {
+  "name": "teste: long sem número",
+  "file": "tests/v_kimi2.json"
  }
 ]
