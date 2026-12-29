@@ -42,5 +42,9 @@
  {
   "name": "teste: com toggles kimi",
   "file": "tests/v_kimi3.json"
+ },
+ {
+  "name": "teste: Grey Honey",
+  "file": "tests/v_grey.json"
  }
 ]
